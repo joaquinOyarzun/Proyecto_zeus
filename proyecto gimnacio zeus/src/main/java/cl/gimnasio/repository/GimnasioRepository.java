@@ -1,0 +1,49 @@
+package cl.gimnasio.repository;
+
+import cl.gimnasio.dao.MembresiaDao;
+import cl.gimnasio.model.*;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+// El controlador conoce solo el repositorio; el repositorio conoce el contrato DAO.
+public class GimnasioRepository {
+    private final MembresiaDao dao;
+    public GimnasioRepository(MembresiaDao dao) { this.dao=dao; }
+    public List<Membresia> listar() { return dao.listarTodos(); }
+    public List<Cliente> listarClientes() { return dao.listarClientes(); }
+    public void registrarCliente(Cliente c) { dao.insertarCliente(c); }
+    public String siguienteCodigo() { return dao.siguienteCodigo(); }
+    public Membresia buscar(String codigo) {
+        Optional<Membresia> resultado = dao.buscar(codigo);
+        if (resultado.isEmpty()) {
+            throw new IllegalArgumentException("Membresía no encontrada.");
+        }
+        return resultado.get();
+    }
+    public void registrar(Membresia m) {
+        if(m.getEstado()!=Estado.ACTIVA) throw new IllegalArgumentException("Una nueva membresía debe estar ACTIVA.");
+        if(dao.buscar(m.getCodigo()).isPresent()) throw new IllegalArgumentException("El código ya existe.");
+        dao.insertar(m);
+    }
+    public void editar(Membresia m) {
+        Membresia anterior=buscar(m.getCodigo()); anterior.verificarEditable();
+        if(anterior.getEstado()!=m.getEstado()) throw new IllegalStateException("Use Avanzar estado para modificar el estado.");
+        dao.actualizar(m);
+    }
+    public void eliminar(String codigo) { buscar(codigo).verificarEditable(); dao.eliminar(codigo); }
+    // I3: deben coincidir el tipo y el texto. No requiere consultar MySQL por cada tecla.
+    public static boolean coincideFiltro(Membresia m, String texto, String tipo) {
+        String busqueda = texto == null ? "" : texto.trim().toLowerCase(Locale.ROOT);
+        boolean coincideTipo = tipo == null || tipo.equals("Todos") || tipo.equals(m.getTipo());
+        String codigo = m.getCodigo().toLowerCase(Locale.ROOT);
+        String nombre = m.getCliente().getNombre().toLowerCase(Locale.ROOT);
+        String rut = m.getCliente().getRut().toLowerCase(Locale.ROOT);
+        boolean coincideTexto = codigo.contains(busqueda) || nombre.contains(busqueda)
+                || rut.contains(busqueda.replace(".", ""));
+        return coincideTipo && coincideTexto;
+    }
+    public void avanzar(String codigo) {
+        Membresia m=buscar(codigo); dao.avanzarEstado(codigo,m.getEstado(),m.siguienteEstado());
+    }
+}
