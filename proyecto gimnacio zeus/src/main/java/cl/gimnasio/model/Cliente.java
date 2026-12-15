@@ -3,12 +3,10 @@ package cl.gimnasio.model;
 import java.util.Locale;
 
 public class Cliente {
-
     private final String rut;
     private final String nombre;
     private final String correo;
     private final String telefono;
-
     public Cliente(String rut, String nombre, String correo, String telefono) {
 
         this.rut = normalizarRut(rut);
