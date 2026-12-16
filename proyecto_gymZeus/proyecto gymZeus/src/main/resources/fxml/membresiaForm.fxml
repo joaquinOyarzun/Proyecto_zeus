@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="cl.gimnasio.controller.MembresiaFormController" fitToWidth="true" stylesheets="@../css/estilos.css" prefWidth="580" prefHeight="650">
+    <VBox spacing="12" style="-fx-padding:20;">
+        <Label fx:id="titulo" text="Nueva membresía" styleClass="titulo"/>
+        <Label fx:id="codigo" text="Código automático"/>
+        <Label text="Cliente (registrar previamente si no aparece)" styleClass="subtitulo"/>
+        <ComboBox fx:id="cliente" promptText="Selecciona un cliente" maxWidth="Infinity"/>
+        <Separator/>
+        <GridPane hgap="12" vgap="10">
+            <Label text="Tipo" GridPane.rowIndex="0"/><ComboBox fx:id="tipo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Fecha de inicio" GridPane.rowIndex="1"/><DatePicker fx:id="fechaInicio" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Fecha de término" GridPane.rowIndex="2"/><DatePicker fx:id="fechaTermino" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Precio base (CLP)" GridPane.rowIndex="3"/><TextField fx:id="precioBase" promptText="Ej. 20000" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+        <GridPane fx:id="mensual" hgap="12" vgap="10">
+            <Label text="Cantidad de meses" GridPane.rowIndex="0"/><TextField fx:id="meses" text="1" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Clases incluidas" GridPane.rowIndex="1"/><TextField fx:id="cantidadClases" text="8" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Días de congelación" GridPane.rowIndex="2"/><TextField fx:id="diasCongelacion" text="5" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+        <GridPane fx:id="anual" hgap="12" vgap="10">
+            <Label text="Descuento de renovación (%)" GridPane.rowIndex="0"/><TextField fx:id="descuentoAnual" text="10" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Sesiones con entrenador" GridPane.rowIndex="1"/><TextField fx:id="sesionesEntrenador" text="12" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+        <Label fx:id="precioFinal" text="Precio final: —" styleClass="subtitulo"/>
+        <HBox spacing="10"><Button text="Guardar" onAction="#guardar"/><Button text="Cancelar" onAction="#cancelar"/></HBox>
+        <Label fx:id="mensaje" wrapText="true" styleClass="mensaje"/>
+    </VBox>
+</ScrollPane>

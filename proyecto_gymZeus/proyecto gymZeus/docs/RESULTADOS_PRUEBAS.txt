@@ -1,0 +1,74 @@
+OK: RUT normalizado
+OK: segundo RUT de ejemplo
+OK: mensual precio por meses
+OK: anual descuento y redondeo
+OK: interfaz polimórfica
+OK: R1 activa solo avanza a suspendida
+OK: congelación no disponible suspendida
+OK: no vence antes de finalizar fecha inclusiva
+OK: suspendida avanza a vencida
+OK: vencida no editable ni eliminable
+OK: vencida no avanza ni retrocede
+OK: RUT con DV incorrecto
+OK: formato de RUT incorrecto
+OK: correo inválido
+OK: correo con puntos consecutivos
+OK: correo con punto inicial
+OK: correo con punto antes del arroba
+OK: correo válido con punto
+OK: teléfono inválido
+OK: código inválido
+OK: fechas invertidas
+OK: precio cero
+OK: meses cero
+OK: clases cero
+OK: congelación cero
+OK: descuento fuera de rango
+OK: sesiones cero
+OK: recuperar estado activa
+OK: recuperar estado suspendida
+OK: recuperar estado vencida
+OK: nombre para guardar y mostrar
+OK: estado desconocido
+OK: correo con espacios exteriores y signo más
+OK: teléfono normalizado: 912345678
+OK: teléfono normalizado: 9 1234 5678
+OK: teléfono normalizado: +56 9 1234 5678
+OK: teléfono normalizado: 9-1234-5678
+OK: teléfono normalizado: 56912345678
+OK: teléfono normalizado: (9) 1234 5678
+OK: dominio con signo inválido
+OK: dominio con guion inicial
+OK: dominio con guion final
+OK: teléfono con letra
+TOTAL: 43 pruebas correctas.
+OK: alta activa
+OK: código duplicado
+OK: alta no activa
+OK: no saltar mediante edición
+OK: activa a suspendida
+OK: no retroceder mediante edición
+OK: suspendida a vencida
+OK: no editar vencida
+OK: no eliminar vencida
+OK: no avanzar vencida
+OK: eliminar activa
+OK: código inexistente
+OK: I3 nombre y tipo coinciden
+OK: I3 rechaza tipo incorrecto
+OK: I3 rechaza texto incorrecto
+OK: I3 RUT con puntos
+OK: I3 código sin distinguir mayúsculas
+OK: I3 filtro sin texto
+OK: fecha fuera de MySQL
+OK: I3 sin tilde
+OK: I3 sin mayúsculas ni tildes
+OK: I3 punto no devuelve todos
+OK: DAO rechaza salto antes de conectar
+OK: DAO rechaza retroceso antes de conectar
+OK: DAO rechaza alta suspendida antes de conectar
+TOTAL: 25 pruebas correctas.
+
+Compilación de las capas no gráficas: correcta (Java 21).
+No se ejecutaron MySQL ni JavaFX: Maven, JavaFX y el servidor no están disponibles en este entorno.
+El DAO de prueba no acredita persistencia real.

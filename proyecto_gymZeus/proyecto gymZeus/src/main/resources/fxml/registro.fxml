@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="cl.gimnasio.controller.ClienteFormController" stylesheets="@../css/estilos.css" spacing="12" style="-fx-padding:24;" prefWidth="430" prefHeight="370">
+    <Label text="gymZeus · Registrar cliente" styleClass="titulo"/>
+    <TextField fx:id="rut" promptText="RUT: 12345678-5"/>
+    <TextField fx:id="nombre" promptText="Nombre completo"/>
+    <TextField fx:id="correo" promptText="Correo: nombre@dominio.cl"/>
+    <TextField fx:id="telefono" promptText="Teléfono: 9 dígitos, con o sin +56"/>
+    <HBox spacing="10"><Button text="Registrar" onAction="#registrar"/><Button text="Cancelar" onAction="#cancelar"/></HBox>
+    <Label fx:id="mensaje" wrapText="true" styleClass="mensaje"/>
+</VBox>

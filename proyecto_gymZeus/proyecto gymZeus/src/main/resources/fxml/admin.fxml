@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="cl.gimnasio.controller.AdminController" stylesheets="@../css/estilos.css" prefWidth="1120" prefHeight="650">
+    <top><VBox spacing="8" style="-fx-padding:20;">
+        <Label text="gymZeus · Administración" styleClass="titulo"/>
+        <Label text="Gestión de clientes y membresías" styleClass="subtitulo"/>
+        <HBox spacing="25"><Label fx:id="total"/><Label fx:id="suma"/></HBox>
+    </VBox></top>
+    <center><VBox spacing="12" style="-fx-padding:20;">
+        <HBox spacing="10">
+            <TextField fx:id="buscar" promptText="Buscar por código, nombre o RUT" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="filtroTipo" prefWidth="135"/>
+            <Button text="Actualizar" onAction="#refrescar"/>
+            <Button text="Registrar cliente" onAction="#nuevoCliente"/>
+            <Button text="Nueva membresía" onAction="#nuevaMembresia"/>
+        </HBox>
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="105"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="220"/>
+                <TableColumn fx:id="colRut" text="RUT" prefWidth="120"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+                <TableColumn fx:id="colPrecio" text="Precio final" prefWidth="115"/>
+                <TableColumn fx:id="colInicio" text="Inicio" prefWidth="105"/>
+                <TableColumn fx:id="colTermino" text="Término" prefWidth="105"/>
+            </columns>
+        </TableView>
+        <Label fx:id="detalle" text="Selecciona una membresía" wrapText="true" styleClass="subtitulo"/>
+        <HBox spacing="10"><Button text="Editar" onAction="#editar"/><Button text="Avanzar estado" onAction="#avanzarEstado"/><Button text="Eliminar" onAction="#eliminar"/></HBox>
+        <Label text="Estado: ACTIVA → SUSPENDIDA → VENCIDA. El estado final no admite cambios ni eliminación." styleClass="subtitulo" wrapText="true"/>
+        <Label fx:id="mensaje" wrapText="true" styleClass="mensaje"/>
+    </VBox></center>
+</BorderPane>
