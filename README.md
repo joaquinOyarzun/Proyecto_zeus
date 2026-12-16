@@ -77,7 +77,6 @@ y el acceso a la base de datos.
 
 - Joaquín: programación y lógica de negocio.
 - Gabriel: interfaz gráfica y base de datos.
-- Ambos: integración y pruebas finales.
 
 ## Ejecución
 
